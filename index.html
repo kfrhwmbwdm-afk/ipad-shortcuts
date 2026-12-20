@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>아이패드 매직 키보드 단축키</title>
+<meta name="description" content="아이패드 매직 키보드 단축키 모음 — 화면·앱 이동, 글쓰기·편집, 스크린샷·한영 전환, 꿀팁">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="단축키">
+<meta name="theme-color" content="#eef3fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1220" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --base:#f2f6fd;
+  --bg-a:#dbe9ff; --bg-b:#ece2ff; --bg-c:#d9f5ee;
+  --card:#ffffff; --card-line:#e1e8f4;
+  --shadow:0 8px 24px rgba(40,70,130,.10), 0 1px 2px rgba(40,70,130,.06);
+  --ink:#172033; --sub:#5a667c; --note:#7a869b;
+  --key1:#ffffff; --key2:#edf1f8; --key-line:#c8d2e2; --key-edge:#b3c0d6; --key-ink:#182136; --plus:#8a96ab;
+  --s1:#2563eb; --s1bg:#e7efff;
+  --s2:#0e9a86; --s2bg:#dff7f2;
+  --s3:#dd7700; --s3bg:#fff0db;
+  --s4:#7747d9; --s4bg:#efe8ff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --base:#0b101c;
+    --bg-a:#14213d; --bg-b:#221a44; --bg-c:#0e2b2a;
+    --card:#141b2c; --card-line:#253150; --shadow:0 10px 26px rgba(0,0,0,.45);
+    --ink:#eef2fb; --sub:#a9b5cb; --note:#8591a8;
+    --key1:#3d4a66; --key2:#293349; --key-line:#5a6a8a; --key-edge:#161e2f; --key-ink:#f4f7fd; --plus:#93a1ba;
+    --s1:#84b4ff; --s1bg:#1b2b4d;
+    --s2:#54dcc7; --s2bg:#0f3430;
+    --s3:#ffb54d; --s3bg:#3b2a11;
+    --s4:#c7acff; --s4bg:#2b2147;
+  }
+}
+html,body{height:100%}
+body{
+  margin:0;
+  min-height:100dvh;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Pretendard",system-ui,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(900px 640px at -8% -12%, var(--bg-a), transparent 62%),
+    radial-gradient(820px 600px at 108% -6%, var(--bg-b), transparent 58%),
+    radial-gradient(760px 560px at 50% 118%, var(--bg-c), transparent 62%),
+    var(--base);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{
+  min-height:100dvh;
+  max-width:1600px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:clamp(8px, 1.3vmin, 14px);
+  padding-top:max(10px, env(safe-area-inset-top));
+  padding-right:max(12px, env(safe-area-inset-right));
+  padding-bottom:max(10px, env(safe-area-inset-bottom));
+  padding-left:max(12px, env(safe-area-inset-left));
+}
+/* ── header ── */
+.top{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:2px 4px; min-width:0}
+.brand{display:flex; align-items:center; gap:clamp(7px, 1.1vmin, 12px); min-width:0}
+.brand .ico{font-size:clamp(19px, 2.9vmin, 30px); line-height:1; flex:none}
+h1{
+  margin:0; font-weight:800; letter-spacing:-.025em;
+  font-size:clamp(16px, .9vw + 1.5vmin, 29px);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.meta{display:flex; align-items:center; gap:8px; flex:none}
+.meta .sub{
+  font-size:clamp(11px, .5vw + .9vmin, 15px); color:var(--sub); font-weight:600;
+  background:var(--card); border:1px solid var(--card-line); border-radius:999px;
+  padding:.32em .85em; white-space:nowrap;
+}
+.meta .ver{
+  font-size:clamp(10px, .4vw + .8vmin, 13px); color:var(--note); font-weight:700;
+  background:var(--card); border:1px solid var(--card-line); border-radius:999px;
+  padding:.32em .7em; white-space:nowrap; font-variant-numeric:tabular-nums;
+}
+@media (max-width:560px){ .meta .sub{display:none} }
+/* ── grid ── */
+.grid{
+  flex:1; min-height:0;
+  display:grid;
+  gap:clamp(8px, 1.25vmin, 16px);
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"s1" "s2" "s3" "tip";
+}
+.s1{grid-area:s1; --accent:var(--s1); --tint:var(--s1bg)}
+.s2{grid-area:s2; --accent:var(--s2); --tint:var(--s2bg)}
+.s3{grid-area:s3; --accent:var(--s3); --tint:var(--s3bg)}
+.tip{grid-area:tip; --accent:var(--s4); --tint:var(--s4bg)}
+@media (min-width:600px){
+  .grid{
+    grid-template-columns:repeat(2, minmax(0,1fr));
+    grid-template-areas:"s1 s2" "s3 s2" "tip tip";
+    grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto;
+  }
+}
+@media (orientation:landscape) and (min-width:900px){
+  .grid{
+    grid-template-columns:repeat(3, minmax(0,1fr));
+    grid-template-areas:"s1 s2 s3" "tip tip tip";
+    grid-template-rows:minmax(0,1fr) auto;
+  }
+}
+/* ── card ── */
+.card{
+  position:relative; min-width:0;
+  background:var(--card);
+  border:1px solid var(--card-line);
+  border-radius:clamp(13px, 2vmin, 22px);
+  padding:clamp(10px, 1.7vmin, 20px);
+  box-shadow:var(--shadow);
+  display:flex; flex-direction:column; overflow:hidden;
+}
+.card::before{
+  content:""; position:absolute; left:0; top:0; right:0; height:clamp(3px, .5vmin, 5px);
+  background:linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 55%, transparent));
+  opacity:.9;
+}
+.card h2{
+  display:flex; align-items:center; gap:.5em;
+  margin:0 0 clamp(4px, .8vmin, 10px);
+  font-size:clamp(14px, .5vw + 1.35vmin, 21px);
+  font-weight:800; letter-spacing:-.015em; color:var(--ink);
+  line-height:1.15;
+}
+.card h2 .badge{
+  width:1.95em; height:1.95em; border-radius:.58em;
+  display:inline-grid; place-items:center; flex:none;
+  background:var(--tint); font-size:.95em; line-height:1;
+}
+/* ── rows ── */
+.rows{
+  flex:1; display:flex; flex-direction:column;
+  justify-content:space-evenly;
+  gap:clamp(4px, .75vmin, 10px);
+}
+.row{
+  display:flex; align-items:center; flex-wrap:wrap;
+  column-gap:.55em; row-gap:.15em;
+  font-size:clamp(13px, .35vw + 1.55vmin, 18px);
+  line-height:1.22; min-width:0;
+}
+.keys{display:flex; align-items:center; gap:.26em; flex:none}
+kbd{
+  font-family:inherit; font-weight:700; font-size:.94em;
+  color:var(--key-ink);
+  background:linear-gradient(180deg, var(--key1) 0%, var(--key2) 100%);
+  border:1px solid var(--key-line);
+  border-bottom-color:var(--key-edge);
+  box-shadow:0 .15em 0 var(--key-edge), 0 .2em .35em rgba(25,45,95,.16);
+  border-radius:.42em;
+  min-width:1.95em; height:1.78em; padding:0 .45em;
+  display:inline-grid; place-items:center;
+  line-height:1; white-space:nowrap; letter-spacing:.01em;
+}
+@media (prefers-color-scheme: dark){
+  kbd{box-shadow:0 .15em 0 var(--key-edge), 0 .2em .4em rgba(0,0,0,.5)}
+}
+.plus,.slash{color:var(--plus); font-weight:800; font-size:.82em; flex:none}
+.slash{margin:0 -.05em}
+.desc{flex:1 1 9em; min-width:0; font-weight:650; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere}
+.desc .note{font-weight:600; color:var(--note); font-size:.86em; white-space:nowrap}
+/* ── tip ── */
+.card.tip{
+  background:linear-gradient(135deg, var(--s4bg) 0%, var(--card) 62%);
+  flex-direction:row; align-items:center; gap:clamp(9px, 1.3vmin, 15px);
+  padding-top:clamp(9px, 1.4vmin, 16px); padding-bottom:clamp(9px, 1.4vmin, 16px);
+}
+.tip .bulb{
+  width:clamp(30px, 3.4vmin, 44px); height:clamp(30px, 3.4vmin, 44px);
+  border-radius:.6em; display:grid; place-items:center; flex:none;
+  background:var(--s4bg); font-size:clamp(16px, 1.8vmin, 24px); line-height:1;
+}
+.tip .cmd{
+  flex:none; font-size:clamp(15px, .45vw + 1.5vmin, 22px);
+  height:2.05em; min-width:2.05em; padding:0 .4em;
+  display:inline-grid; place-items:center; font-weight:700;
+  color:var(--key-ink);
+  background:linear-gradient(180deg, var(--key1) 0%, var(--key2) 100%);
+  border:1px solid var(--key-line); border-bottom-color:var(--key-edge);
+  box-shadow:0 .16em 0 var(--key-edge), 0 .22em .4em rgba(25,45,95,.16);
+  border-radius:.5em; line-height:1;
+}
+.tip p{
+  margin:0; min-width:0; line-height:1.35; font-weight:600; color:var(--ink);
+  word-break:keep-all; overflow-wrap:anywhere;
+  font-size:clamp(12.5px, .35vw + 1.25vmin, 17px);
+}
+.tip p b{font-weight:800; color:var(--s4)}
+.tip p .tag{
+  display:inline-block; font-weight:800; color:var(--s4);
+  margin-right:.35em;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="ico" aria-hidden="true">⌨️</span>
+      <h1>아이패드 매직 키보드 단축키</h1>
+    </div>
+    <div class="meta">
+      <span class="sub">블로그 작업 · 화면 전환용</span>
+      <span class="ver" id="ver">v1 · 2026.12.20</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card s1" aria-labelledby="t1">
+      <h2 id="t1"><span class="badge" aria-hidden="true">🖥️</span>화면 · 앱 이동</h2>
+      <div class="rows">
+        <div class="row">
+          <div class="keys"><kbd>⌘</kbd><span class="plus">+</span><kbd>H</kbd></div>
+          <div class="desc">홈 화면 나가기</div>
+        </div>
+        <div class="row">
+          <div class="keys"><kbd>⌘</kbd><span class="plus">+</span><kbd>Tab</kbd></div>
+          <div class="desc">직전 앱 전환</div>
+        </div>
+        <div class="row">
+          <div class="keys"><kbd>⌘</kbd><span class="plus">+</span><kbd>Space</kbd></div>
+          <div class="desc">앱·파일 검색</div>
+        </div>
+        <div class="row">
+          <div class="keys"><kbd>F4</kbd></div>
+          <div class="desc">앱 검색</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card s2" aria-labelledby="t2">
+      <h2 id="t2"><span class="badge" aria-hidden="true">✍️</span>글쓰기 · 복사 · 편집</h2>
+      <div class="rows">
+        <div class="row">
+          <div class="keys"><kbd>⌘</kbd><span class="plus">+</span><kbd>C</kbd><span class="slash">/</span><kbd>X</kbd><span class="slash">/</span><kbd>V</kbd></div>
+          <div class="desc">복사 / 잘라내기 / 붙여넣기</div>
+        </div>
+        <div class="row">
+          <div class="keys"><kbd>⌘</kbd><span class="plus">+</span><kbd>A</kbd></div>
+          <div class="desc">전체 선택</div>
+        </div>
+        <div class="row">
+          <div class="keys"><kbd>⌘</kbd><span class="plus">+</span><kbd>Z</kbd></div>
+          <div class="desc">되돌리기</div>
+        </div>
+        <div class="row">
+          <div class="keys"><kbd>⌘</kbd><span class="plus">+</span><kbd>⇧</kbd><span class="plus">+</span><kbd>Z</kbd></div>
+          <div class="desc">다시 실행</div>
+        </div>
+        <div class="row">
+          <div class="keys"><kbd>⇧</kbd><span class="plus">+</span><kbd>방향키</kbd></div>
+          <div class="desc">원하는 줄·글자만 선택</div>
+        </div>
+        <div class="row">
+          <div class="keys"><kbd>⌘</kbd><span class="plus">+</span><kbd>←</kbd><span class="slash">/</span><kbd>→</kbd></div>
+          <div class="desc">줄 맨 앞 / 맨 끝 이동</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card s3" aria-labelledby="t3">
+      <h2 id="t3"><span class="badge" aria-hidden="true">📸</span>스크린샷 · 한영 전환</h2>
+      <div class="rows">
+        <div class="row">
+          <div class="keys"><kbd>⌘</kbd><span class="plus">+</span><kbd>⇧</kbd><span class="plus">+</span><kbd>3</kbd></div>
+          <div class="desc">전체 화면 캡처 바로 저장</div>
+        </div>
+        <div class="row">
+          <div class="keys"><kbd>⌘</kbd><span class="plus">+</span><kbd>⇧</kbd><span class="plus">+</span><kbd>4</kbd></div>
+          <div class="desc">캡처 후 자르기·편집</div>
+        </div>
+        <div class="row">
+          <div class="keys"><kbd>⌃ Control</kbd><span class="plus">+</span><kbd>Space</kbd></div>
+          <div class="desc">한영 전환 <span class="note">(Caps Lock · 🌐)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card tip" aria-labelledby="t4">
+      <span class="bulb" aria-hidden="true">💡</span>
+      <span class="cmd" aria-hidden="true">⌘</span>
+      <p id="t4"><span class="tag">꿀팁</span>아무 앱에서나 <b>⌘(Command) 키를 2초 꾹</b> 누르면 그 앱에서 쓸 수 있는 단축키 목록이 화면에 뜹니다.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+/* APP_VERSION: 캐시 무시 자동 새로고침에서 서버 버전과 비교하는 값 */
+const APP_VERSION = "20261220-v1";
+(function () {
+  try {
+    var el = document.getElementById("ver");
+    if (el) el.textContent = "v1 · 2026.12.20";
+    if (location.protocol !== "http:" && location.protocol !== "https:") return;
+    var q = new URLSearchParams(location.search);
+    if (q.get("v") === APP_VERSION) return;
+    if (sessionStorage.getItem("shortcuts_reloaded_for") === APP_VERSION) return;
+    fetch(location.pathname + "?nocache=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.text() : null; })
+      .then(function (t) {
+        if (!t) return;
+        var m = t.match(/APP_VERSION\s*=\s*["']([^"']+)["']/);
+        if (m && m[1] && m[1] !== APP_VERSION) {
+          sessionStorage.setItem("shortcuts_reloaded_for", m[1]);
+          var u = new URL(location.href);
+          u.searchParams.set("v", m[1]);
+          location.replace(u.toString());
+        }
+      })
+      .catch(function () {});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
