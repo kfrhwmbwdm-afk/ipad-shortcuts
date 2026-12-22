@@ -676,6 +676,32 @@ const breath = $('breath'), breathOrb = $('breathOrb'), breathPhase = $('breathP
 const ringing = $('ringing'), ringingTime = $('ringingTime'), ringStop = $('ringStop');
 const elToast = $('toast'), wakeStatus = $('wakeStatus');
 const stage = $('stage');
+const clockEl = $('clock');
+
+/* ---------- auto-fit clock width (12h / seconds / any font) ---------- */
+function fitClock(){
+  if(!clockEl) return;
+  clockEl.style.fontSize = '';
+  const cs = getComputedStyle(stage);
+  const padL = parseFloat(cs.paddingLeft) || 0, padR = parseFloat(cs.paddingRight) || 0;
+  const avail = stage.clientWidth - padL - padR - 6;
+  if(avail <= 0) return;
+  let minL = Infinity, maxR = -Infinity;
+  Array.prototype.forEach.call(clockEl.children, function(ch){
+    if(ch.hidden) return;
+    const r = ch.getBoundingClientRect();
+    if(!r || r.width === 0) return;
+    if(r.left < minL) minL = r.left;
+    if(r.right > maxR) maxR = r.right;
+  });
+  if(!isFinite(minL) || !isFinite(maxR)) return;
+  const contentW = maxR - minL;
+  if(contentW > avail){
+    const base = parseFloat(getComputedStyle(clockEl).fontSize) || 100;
+    const fitted = Math.floor(base * (avail / contentW) * 100) / 100;
+    clockEl.style.fontSize = fitted + 'px';
+  }
+}
 
 /* ---------- toast ---------- */
 let toastTimer = null;
@@ -694,6 +720,7 @@ function applyTheme(persist, announce){
   });
   if(persist) storeSet(K.theme, state.theme);
   if(announce) toast(THEME_NAMES[state.theme]);
+  fitClock();
 }
 applyTheme(false, false);
 
@@ -719,7 +746,12 @@ function applyToggles(){
   btnWidgets.setAttribute('aria-pressed', state.minimal ? 'false' : 'true');
   btn24.textContent = state.is24 ? '24시' : '12시';
   if(!state.burnin) stage.style.transform = 'translate3d(0,0,0)';
+  fitClock();
 }
+window.addEventListener('resize', function(){ fitClock(); });
+window.addEventListener('orientationchange', function(){ setTimeout(fitClock, 250); });
+if(document.fonts && document.fonts.ready){ try{ document.fonts.ready.then(function(){ setTimeout(fitClock, 30); }); }catch(e){} }
+setTimeout(fitClock, 120);
 applyToggles();
 
 /* ---------- memo ---------- */
