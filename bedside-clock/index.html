@@ -207,6 +207,7 @@
   button.chip:active{ background: rgba(255,255,255,.06); color: var(--fg); }
   .chip svg{ width: 1.05em; height: 1.05em; flex: none; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .chip .muted-ph{ opacity: .62; }
+  #memoText{ display: inline-block; max-width: min(58vw, 540px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
   .sep-dot{ opacity: .4; font-size: .9em; }
   .weather-chip{ cursor: default; pointer-events: none; letter-spacing: .02em; }
   .weather-chip svg{ width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; }
@@ -455,11 +456,26 @@
 
   /* narrow phones */
   @media (max-width: 520px){
-    .controls{ border-radius: 20px; padding: 4px 6px; bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); }
+    .controls{ border-radius: 20px; padding: 4px 5px; gap: 1px 1px; bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); }
     .vsep{ display: none; }
-    .ctl{ padding: 0 9px; font-size: 12.5px; }
+    .theme-dot{ width: 36px; }
+    .ctl{ padding: 0 7px; font-size: 12.5px; }
+    .ctl.icon, .ctl.texthelp{ width: 36px; }
+    .dimwrap{ padding: 0 4px; gap: 5px; }
+    .dimwrap input[type="range"]{ width: 62px; }
+    #dimVal{ width: 2.6em; font-size: 11px; }
     .panel{ padding: 18px 16px 16px; border-radius: 20px; }
     .breath-close{ height: 42px; padding: 0 14px; }
+  }
+  /* compact single-row bar on portrait tablets */
+  @media (min-width: 521px) and (max-width: 820px){
+    .controls{ gap: 2px 2px; padding: 5px 6px; }
+    .theme-dot{ width: 38px; }
+    .ctl{ padding: 0 7px; font-size: 12.5px; }
+    .ctl.icon, .ctl.texthelp{ width: 36px; }
+    .dimwrap{ padding: 0 4px; gap: 6px; }
+    .dimwrap input[type="range"]{ width: 80px; }
+    .vsep{ margin: 0 2px; }
   }
   /* short landscape phones */
   @media (max-height: 430px){
