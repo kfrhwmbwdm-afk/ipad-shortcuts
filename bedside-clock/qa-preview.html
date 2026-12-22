@@ -8,6 +8,7 @@ const w=parseInt(p.get('w')||'1024',10), h=parseInt(p.get('h')||'768',10);
 if(p.has('reset')){ try{ localStorage.clear(); }catch(e){} }
 ['theme','dim','24h','sec','burnin','minimal','memo'].forEach(function(k){ if(p.has(k)) try{ localStorage.setItem('clock_'+k, p.get(k)); }catch(e){} });
 const f=document.getElementById('f'); f.style.width=w+'px'; f.style.height=h+'px';
+const sc=parseFloat(p.get('s')||'1'); if(sc!==1){ f.style.transformOrigin='top left'; f.style.transform='scale('+sc+')'; }
 f.src='./index.html?t='+Date.now();
 if(p.get('keep')==='1'){ setInterval(function(){ try{ f.contentDocument.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true})); }catch(e){} }, 1200); }
 </script></body></html>
